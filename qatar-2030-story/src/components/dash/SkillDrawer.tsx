@@ -70,7 +70,7 @@ export function SkillDrawer({ skillKey, state, set }: { skillKey: string | null;
                 {[
                   ["Largest gap", <Value key="v" v={skill.value} />],
                   ["Gap in", `${fmtInt(skill.nShort)} of ${plural(skill.nFutures, "future")}`],
-                  ["Evidence", plural(skill.signalCount, "signal")],
+                  ["Sources", plural(skill.signalCount, "mention")],
                 ].map(([k, v]) => (
                   <div key={k as string} className="rounded-lg bg-surface-2 px-3 py-2">
                     <div className="d-num text-[0.9375rem] font-semibold text-fg">{v}</div>
@@ -81,13 +81,13 @@ export function SkillDrawer({ skillKey, state, set }: { skillKey: string | null;
 
               <h3 className="d-eyebrow mt-6">Why the gap</h3>
               <p className="mt-1.5 text-[0.875rem] leading-relaxed text-fg">{gapReason(skill)}</p>
-              {quotes[0] && <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-fg-2">Why demand rises: {quotes[0].rationale}</p>}
+              {quotes[0] && <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-fg-2">Why demand is expected to grow: {quotes[0].rationale}</p>}
 
               <div className="mt-4 rounded-lg border border-line p-3.5">
                 <div className="d-eyebrow">Suggested response</div>
                 <ResponseTag id={responseOf(skill)} long className="mt-1.5 text-[0.9375rem] font-semibold text-fg" />
                 <p className="mt-1 text-[0.8125rem] leading-snug text-fg-2">{RESPONSES[responseOf(skill)].action}</p>
-                <p className="mt-1.5 text-[0.71875rem] text-fg-3">Rule: {RESPONSES[responseOf(skill)].rule} A decision rule on the data, not a forecast.</p>
+                <p className="mt-1.5 text-[0.71875rem] text-fg-3">Applies when: {RESPONSES[responseOf(skill)].rule} This is a simple rule, not a forecast.</p>
               </div>
 
               <h3 className="d-eyebrow mt-6">In each future</h3>
@@ -97,7 +97,7 @@ export function SkillDrawer({ skillKey, state, set }: { skillKey: string | null;
                   2030 demand
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-4 rounded-[2px]" style={{ background: "var(--text-3)" }} />2 × share of job ads
+                  <span className="h-2 w-4 rounded-[2px]" style={{ background: "var(--text-3)" }} />Job ads today (doubled)
                 </span>
               </div>
               <ul className="mt-2 divide-y divide-[var(--line)]">
@@ -121,7 +121,7 @@ export function SkillDrawer({ skillKey, state, set }: { skillKey: string | null;
                             <div className="h-2 rounded-r-[4px]" style={{ width: `${Math.max(1, ((2 * r.market) / max) * 100)}%`, background: "var(--text-3)" }} />
                           </div>
                         ) : (
-                          <div className="mt-1 text-[0.75rem] text-fg-3">No strategy source calls for it in this future.</div>
+                          <div className="mt-1 text-[0.75rem] text-fg-3">No source mentions it in this future.</div>
                         )}
                       </div>
                       {r ? (
@@ -136,9 +136,9 @@ export function SkillDrawer({ skillKey, state, set }: { skillKey: string | null;
                   );
                 })}
               </ul>
-              <p className="mt-2 text-[0.71875rem] leading-snug text-fg-3">Gap = 2030 demand − 2 × share of job ads. The space between the two bars is the gap.</p>
+              <p className="mt-2 text-[0.71875rem] leading-snug text-fg-3">Gap = 2030 demand minus twice the share of job ads. It&apos;s the space between the two bars.</p>
 
-              <h3 className="d-eyebrow mt-6">Where it lands</h3>
+              <h3 className="d-eyebrow mt-6">Hubs</h3>
               {hubs.length ? (
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {hubs.map((h) => (
@@ -156,7 +156,7 @@ export function SkillDrawer({ skillKey, state, set }: { skillKey: string | null;
                   ))}
                 </ul>
               ) : (
-                <p className="mt-1.5 text-[0.8125rem] text-fg-2">A general skill that applies nationwide. It is not tied to one hub.</p>
+                <p className="mt-1.5 text-[0.8125rem] text-fg-2">A general skill used across Qatar, not tied to one hub.</p>
               )}
 
               {skill.specificSkills.length > 0 && (
@@ -174,9 +174,9 @@ export function SkillDrawer({ skillKey, state, set }: { skillKey: string | null;
 
               <h3 className="d-eyebrow mt-6">What the sources say</h3>
               {!signals ? (
-                <p className="mt-2 text-[0.8125rem] text-fg-3">Loading the evidence…</p>
+                <p className="mt-2 text-[0.8125rem] text-fg-3">Loading…</p>
               ) : quotes.length === 0 ? (
-                <p className="mt-2 text-[0.8125rem] text-fg-3">No individual signals are recorded for this skill.</p>
+                <p className="mt-2 text-[0.8125rem] text-fg-3">No source quotes are recorded for this skill.</p>
               ) : (
                 <>
                   <ul className="mt-2 space-y-2.5">
@@ -205,7 +205,7 @@ export function SkillDrawer({ skillKey, state, set }: { skillKey: string | null;
                   </ul>
                   {quotes.length > 4 && (
                     <button type="button" className="d-btn d-btn-sm mt-3" onClick={() => setMore(!more)}>
-                      {more ? "Show fewer" : `Show all ${fmtInt(quotes.length)} signals`}
+                      {more ? "Show fewer" : `Show all ${fmtInt(quotes.length)} mentions`}
                     </button>
                   )}
                 </>

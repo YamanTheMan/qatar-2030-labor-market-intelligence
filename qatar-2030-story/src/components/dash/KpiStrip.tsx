@@ -37,34 +37,34 @@ export function KpiStrip({ kpis, skills }: { kpis: Kpis; skills: SkillAgg[] }) {
 
   return (
     <div className="grid grid-cols-1 gap-3 xs:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-      <Tile label="Skill areas the 2030 plans call for" figure={fmtInt(n)} unit="skill areas" visual={<Meter share={share(strong)} color="var(--accent)" />}>
-        {n ? `${fmtInt(strong)} with strong demand (0.20 or more) across the strategies.` : "No skills match these filters."}
+      <Tile label="Skills the plans prioritise" figure={fmtInt(n)} unit="skills" visual={<Meter share={share(strong)} color="var(--accent)" />}>
+        {n ? `${fmtInt(strong)} of them are in strong demand.` : "No skills match these filters."}
       </Tile>
 
       <Tile
-        label="Not yet in today's hiring"
+        label="Gaps in today's job market"
         figure={fmtInt(kpis.short)}
-        unit={n ? `${fmtPct(share(kpis.short))} of skill areas` : undefined}
+        unit={n ? `${fmtPct(share(kpis.short))} of the total` : undefined}
         visual={
-          <div tabIndex={0} className="rounded-[3px]" {...tip(() => <TipBody title="How the skill areas divide" rows={[...STEP_IDS].reverse().filter((s) => kpis.steps[s] > 0).map((s) => [STEP_LABELS[s], fmtInt(kpis.steps[s])])} />)}>
+          <div tabIndex={0} className="rounded-[3px]" {...tip(() => <TipBody title="How the skills break down" rows={[...STEP_IDS].reverse().filter((s) => kpis.steps[s] > 0).map((s) => [STEP_LABELS[s], fmtInt(kpis.steps[s])])} />)}>
             <StepBar steps={kpis.steps} />
           </div>
         }
       >
-        Strategies ask for more than employers advertise. {fmtInt(kpis.severe)} of these gaps are large.
+        Employers aren&apos;t yet hiring for these at the level the plans expect. {fmtInt(kpis.severe)} are large gaps.
       </Tile>
 
-      <Tile label="Recruit internationally now" figure={fmtInt(recruit)} unit="skill areas" visual={<Meter share={share(recruit)} color="var(--r-recruit)" />}>
-        Needed in the next few years, with a gap too large to close by training alone.
+      <Tile label="Need hiring from abroad" figure={fmtInt(recruit)} unit="skills" visual={<Meter share={share(recruit)} color="var(--r-recruit)" />}>
+        Needed soon, and the gap is too big to train for in time.
       </Tile>
 
       <Tile
-        label="Priority for Qatari talent"
+        label="Priority for Qataris"
         figure={kpis.priorityShare === null ? "n/a" : fmtPct(kpis.priorityShare)}
         unit="of the gaps"
         visual={<Meter share={kpis.priorityShare ?? 0} color="var(--gold)" />}
       >
-        {kpis.short > 0 ? `${fmtInt(kpis.priorityShort)} of ${fmtInt(kpis.short)} skill areas with a gap are flagged for Qatari nationals.` : "No gaps under these filters."}
+        {kpis.short > 0 ? `${fmtInt(kpis.priorityShort)} of the ${fmtInt(kpis.short)} gaps are marked as a priority for Qatari nationals.` : "No gaps with these filters."}
       </Tile>
     </div>
   );

@@ -36,31 +36,31 @@ export type ResponseId = (typeof RESPONSE_IDS)[number];
 
 export const RESPONSES: Record<ResponseId, { label: string; short: string; rule: string; action: string; fill: string }> = {
   recruit: {
-    label: "Recruit internationally now",
-    short: "Recruit",
-    rule: "Needed now, and the gap is large (0.15 or more).",
-    action: "Local training cannot close a gap this size in time. Hire experienced people from abroad, and train Qataris alongside them.",
+    label: "Hire from abroad",
+    short: "Hire abroad",
+    rule: "Needed soon, and the gap is 0.15 or more.",
+    action: "The gap is too big to train for in time. Bring in experienced people now and pair them with Qatari staff so the skills stay.",
     fill: "var(--r-recruit)",
   },
   reskill: {
-    label: "Reskill the current workforce",
-    short: "Reskill",
-    rule: "A smaller gap, or not a Qatari-talent priority.",
-    action: "Upskill people already working in nearby roles. Short courses and on-the-job programmes can close a gap of this size.",
+    label: "Retrain current workers",
+    short: "Retrain",
+    rule: "The gap is smaller, or the skill is not marked as a priority for Qataris.",
+    action: "Train people already working in related jobs. Short courses and on-the-job training should be enough.",
     fill: "var(--r-reskill)",
   },
   build: {
-    label: "Build Qatari talent",
-    short: "Build",
-    rule: "Needed by 2030 and flagged as a priority for Qatari nationals.",
-    action: "There is time to grow the pipeline: degrees, scholarships and national programmes aimed at Qatari graduates.",
+    label: "Develop Qatari talent",
+    short: "Develop",
+    rule: "Needed by 2030 and marked as a priority for Qataris.",
+    action: "There is time to prepare Qatari graduates through degrees, scholarships and national programmes.",
     fill: "var(--r-build)",
   },
   sustain: {
-    label: "Already in today's hiring",
-    short: "In hiring",
-    rule: "Gap below 0.05.",
-    action: "Employers already advertise for it at about the level the strategies expect. Keep the current pipeline going.",
+    label: "Already covered",
+    short: "Covered",
+    rule: "The gap is below 0.05.",
+    action: "Employers already hire for this at about the level the plans expect. Nothing needs to change for now.",
     fill: "var(--line-strong)",
   },
 };
@@ -88,10 +88,10 @@ const pct = (v: number) => (v < 0.001 && v > 0 ? "under 0.1%" : `${(v * 100).toF
 /** Why a skill has (or has no) gap, from the two numbers behind it. */
 export function gapReason(s: SkillAgg): string {
   const m = s.peak.market;
-  if (s.value < SHORT) return `Employers already ask for it in ${pct(m)} of job ads, which is about what the strategies expect or more.`;
+  if (s.value < SHORT) return `About ${pct(m)} of job ads already ask for this, which is in line with what the plans expect.`;
   if (m < 0.005)
-    return `Hardly any job ads in Qatar ask for it today (${pct(m)}). The strategies expect it to matter by 2030, so employers have not started hiring for it and no local pipeline is visible yet.`;
-  return `Employers already ask for it in ${pct(m)} of job ads, but the strategies expect demand to grow well beyond today's hiring.`;
+    return `Almost no job ads in Qatar ask for this today (${pct(m)}). The plans expect it to matter by 2030, so hiring has not caught up yet.`;
+  return `Today ${pct(m)} of job ads ask for this, but the plans expect much more demand by 2030.`;
 }
 
 /** The two inputs of the gap on one scale: demand and today's hiring (× the pipeline's weight). */
@@ -203,6 +203,6 @@ export function sectorOverview(skills: SkillAgg[]): SectorRow[] {
 
 /** Three-word version of `gapReason`, for lists. */
 export function gapShort(s: SkillAgg): string {
-  if (s.value < SHORT) return "Already in hiring";
-  return s.peak.market < 0.005 ? "Almost no job ads yet" : "Hiring, but below 2030 demand";
+  if (s.value < SHORT) return "Already hired for";
+  return s.peak.market < 0.005 ? "Almost no job ads yet" : "Some hiring, not enough";
 }

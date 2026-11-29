@@ -13,10 +13,10 @@ const COLS: { id: Col; label: string; num?: boolean; hide?: string }[] = [
   { id: "skill", label: "Skill" },
   { id: "sector", label: "Sector", hide: "hidden md:table-cell" },
   { id: "strategic", label: "2030 demand", num: true, hide: "hidden sm:table-cell" },
-  { id: "market", label: "Share of job ads", num: true, hide: "hidden sm:table-cell" },
+  { id: "market", label: "Job ads today", num: true, hide: "hidden sm:table-cell" },
   { id: "value", label: "Gap", num: true },
   { id: "response", label: "Response", hide: "hidden lg:table-cell" },
-  { id: "horizon", label: "Needed", hide: "hidden xl:table-cell" },
+  { id: "horizon", label: "When", hide: "hidden xl:table-cell" },
 ];
 const PAGE = 15;
 
@@ -63,8 +63,8 @@ export const SkillsTable = memo(function SkillsTable({ skills, onOpen, className
   return (
     <Card
       className={className}
-      title="All skill areas"
-      sub={`${fmtInt(skills.length)} skills match the filters. Select a row for the evidence behind it.`}
+      title="All skills"
+      sub={`${fmtInt(skills.length)} skills match your filters. Click a row to see the sources.`}
       actions={
         <button type="button" className="d-btn d-btn-sm" onClick={() => download(sorted)} disabled={!skills.length}>
           <Icon name="download" size={14} />
@@ -75,7 +75,7 @@ export const SkillsTable = memo(function SkillsTable({ skills, onOpen, className
     >
       {skills.length === 0 ? (
         <div className="px-4 pb-2 sm:px-5">
-          <EmptyState>No skills match these filters. Clear a filter to see more.</EmptyState>
+          <EmptyState>No skills match the filters. Try clearing one.</EmptyState>
         </div>
       ) : (
         <>
@@ -129,7 +129,7 @@ export const SkillsTable = memo(function SkillsTable({ skills, onOpen, className
                         {SCENARIO_IDS.map((f) => {
                           const r = s.byScenario[f];
                           return (
-                            <span key={f} className="grid h-6 w-6 place-items-center" {...tip(() => <TipBody title={SCENARIOS[f].short} rows={r ? [["Gap", fmtShortfall(r.shortfall, true)]] : undefined}>{r ? s.skill : "No strategy signal for this skill in this future"}</TipBody>)}>
+                            <span key={f} className="grid h-6 w-6 place-items-center" {...tip(() => <TipBody title={SCENARIOS[f].short} rows={r ? [["Gap", fmtShortfall(r.shortfall, true)]] : undefined}>{r ? s.skill : "No source mentions this skill in this future"}</TipBody>)}>
                               <Swatch step={r ? stepOf(r.shortfall) : null} size={16} />
                             </span>
                           );
@@ -146,7 +146,7 @@ export const SkillsTable = memo(function SkillsTable({ skills, onOpen, className
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3 text-[0.75rem] text-fg-3 sm:px-5">
             <span>
-              Showing {fmtInt(shown.length)} of {fmtInt(sorted.length)}. Squares on the right: {SCENARIO_IDS.map((f) => SCENARIOS[f].short).join(", ")}.
+              Showing {fmtInt(shown.length)} of {fmtInt(sorted.length)}. The squares show the gap in each future: {SCENARIO_IDS.map((f) => SCENARIOS[f].short).join(", ")}.
             </span>
             {sorted.length > PAGE && (
               <button type="button" className="d-btn d-btn-sm" onClick={() => setAll(!all)}>

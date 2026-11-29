@@ -13,9 +13,9 @@ export const ResponseBoard = memo(function ResponseBoard({ skills, onOpen, class
   const counts = useMemo(() => responseCounts(skills), [skills]);
   const total = skills.length;
   return (
-    <Card className={className} title="How Qatar can meet the demand" sub="Each skill area gets one suggested response, from its gap, how soon it is needed, and whether it is a priority for Qatari nationals.">
+    <Card className={className} title="How to fill the gaps" sub="We suggest one response for each skill, based on the size of the gap, how soon it is needed and whether it is a priority for Qataris.">
       {total === 0 ? (
-        <EmptyState>No skills match these filters.</EmptyState>
+        <EmptyState>No skills match the filters.</EmptyState>
       ) : (
         <>
           <ResponseBar counts={counts} height={14} />
@@ -36,7 +36,7 @@ export const ResponseBoard = memo(function ResponseBoard({ skills, onOpen, class
                     </span>
                   </header>
                   <p className="mt-2 text-[0.75rem] leading-snug text-fg-2">{r.action}</p>
-                  <p className="mt-1.5 text-[0.6875rem] text-fg-3">Rule: {r.rule}</p>
+                  <p className="mt-1.5 text-[0.6875rem] text-fg-3">Applies when: {r.rule}</p>
                   <ul className="mt-3 space-y-0.5 border-t border-line pt-2">
                     {own.slice(0, 4).map((s) => (
                       <li key={s.key}>
@@ -49,7 +49,7 @@ export const ResponseBoard = memo(function ResponseBoard({ skills, onOpen, class
                         </button>
                       </li>
                     ))}
-                    {own.length === 0 && <li className="px-1 py-1 text-[0.75rem] text-fg-3">None under these filters.</li>}
+                    {own.length === 0 && <li className="px-1 py-1 text-[0.75rem] text-fg-3">None with these filters.</li>}
                   </ul>
                   {own.length > 4 && <p className="mt-1 px-1 text-[0.6875rem] text-fg-3">and {fmtInt(own.length - 4)} more</p>}
                 </section>
@@ -67,9 +67,9 @@ export const LearnCard = memo(function LearnCard({ skills, className }: { skills
   const list = useMemo(() => skillsToLearn(skills, 14), [skills]);
   const max = Math.max(1, ...list.map((l) => l.areas));
   return (
-    <Card className={className} title="Skills people need to learn" sub="The specific skills the sources name most often across the skill areas in view. These are the reskilling and training targets.">
+    <Card className={className} title="Skills to train for" sub="The specific skills the sources mention most often. These are good targets for training programmes.">
       {list.length === 0 ? (
-        <EmptyState>No specific skills are named under these filters.</EmptyState>
+        <EmptyState>No specific skills are mentioned with these filters.</EmptyState>
       ) : (
         <ul className="space-y-1.5">
           {list.map((l) => (
@@ -78,7 +78,7 @@ export const LearnCard = memo(function LearnCard({ skills, className }: { skills
               tabIndex={0}
               className="rounded"
               {...tip(() => (
-                <TipBody title={l.name} rows={[["Skill areas that name it", fmtInt(l.areas)], ["Of those, with a gap", fmtInt(l.gapAreas)], ["Sectors", l.sectors.map((s) => SECTORS[s].short).join(", ")]]} />
+                <TipBody title={l.name} rows={[["Mentioned for", `${fmtInt(l.areas)} skills`], ["Of those, with a gap", fmtInt(l.gapAreas)], ["Sectors", l.sectors.map((s) => SECTORS[s].short).join(", ")]]} />
               ))}
             >
               <span className="flex items-baseline justify-between gap-3 text-[0.8125rem]">
@@ -96,11 +96,11 @@ export const LearnCard = memo(function LearnCard({ skills, className }: { skills
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.71875rem] text-fg-3">
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-4 rounded-[2px]" style={{ background: "var(--accent)" }} />
-          Skill areas with a gap
+          Linked to a gap
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-4 rounded-[2px]" style={{ background: "var(--line-strong)" }} />
-          Already in hiring
+          Already hired for
         </span>
       </p>
     </Card>
@@ -120,8 +120,8 @@ export function Benchmarks({ className }: { className?: string }) {
   return (
     <Card
       className={className}
-      title="The wider picture"
-      sub="Regional and global benchmarks from the World Economic Forum's Future of Jobs Report 2025. Qatar is not reported separately, so these are context, not Qatar figures."
+      title="The global picture"
+      sub="From the World Economic Forum's Future of Jobs Report 2025. The report doesn't cover Qatar on its own, so these are regional and global figures."
       actions={
         <a href={WEF} target="_blank" rel="noreferrer" className="d-btn d-btn-sm">
           WEF report

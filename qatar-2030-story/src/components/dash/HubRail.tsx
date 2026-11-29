@@ -51,13 +51,13 @@ function HubDetail({ s, onBack, onOpenSkill }: { s: HubStat; onBack: () => void;
         </ul>
 
         {s.total === 0 ? (
-          <p className="mt-4 rounded-lg border border-dashed border-line-strong px-3 py-4 text-[0.8125rem] text-fg-3">No skills are linked to this hub under the current filters. Try another future or clear the filters.</p>
+          <p className="mt-4 rounded-lg border border-dashed border-line-strong px-3 py-4 text-[0.8125rem] text-fg-3">No skills for this hub with the current filters. Try another future or reset the filters.</p>
         ) : (
           <>
             <div className="mt-4 grid grid-cols-3 gap-2">
-              <Stat label="skills linked" value={fmtInt(s.total)} />
+              <Stat label="skills" value={fmtInt(s.total)} />
               <Stat label="with a gap" value={fmtInt(s.short)} />
-              <Stat label="severe" value={fmtInt(s.severe)} />
+              <Stat label="large gaps" value={fmtInt(s.severe)} />
             </div>
             <div className="mt-3 flex items-center justify-between text-[0.8125rem] text-fg-2">
               <span>Average gap</span>
@@ -83,7 +83,7 @@ function HubDetail({ s, onBack, onOpenSkill }: { s: HubStat; onBack: () => void;
         )}
 
         <p className="mt-4 border-t border-line pt-3 text-[0.71875rem] leading-snug text-fg-3">
-          Linked through {hubSectors(hub).map((id) => SECTORS[id].label).join(", ")}. The link is a rule by sector and skill name, not a count of jobs at this site.
+          Linked through {hubSectors(hub).map((id) => SECTORS[id].label).join(", ")}. We match hubs to skills by sector, so this is not a count of jobs here.
         </p>
       </div>
     </div>
@@ -126,8 +126,8 @@ export function HubRail({
         <>
           <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pb-2 pt-4 sm:px-5">
             <div>
-              <h2 className="d-h">Hubs and who is based there</h2>
-              <p className="d-sub mt-0.5">{fmtInt(stats.length)} hubs. Pick one to focus the whole page on it.</p>
+              <h2 className="d-h">Economic hubs</h2>
+              <p className="d-sub mt-0.5">{fmtInt(stats.length)} hubs. Click one to see only its skills.</p>
             </div>
             <Segmented<Sort>
               small
@@ -135,8 +135,8 @@ export function HubRail({
               value={sort}
               onChange={setSort}
               options={[
-                { id: "mean", label: "By average" },
-                { id: "short", label: "By count" },
+                { id: "mean", label: "Average gap" },
+                { id: "short", label: "Number of gaps" },
               ]}
             />
           </header>
@@ -180,7 +180,7 @@ export function HubRail({
           </ol>
           <p className="border-t border-line px-4 py-2.5 text-[0.71875rem] leading-snug text-fg-3 sm:px-5">
             {nationwide.length > 0
-              ? `${fmtInt(nationwide.length)} general skills apply nationwide and are not tied to a hub (${fmtInt(nwShort)} with a gap, ${fmtInt(nwSevere)} large).`
+              ? `${fmtInt(nationwide.length)} general skills apply across Qatar rather than to one hub (${fmtInt(nwShort)} with a gap, ${fmtInt(nwSevere)} large).`
               : "Every skill in view is linked to at least one hub."}
           </p>
         </>

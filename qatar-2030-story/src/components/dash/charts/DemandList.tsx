@@ -24,12 +24,12 @@ export const DemandList = memo(function DemandList({ skills, onOpen, className }
   return (
     <Card
       className={className}
-      title="Skills in demand for 2030"
-      sub="What the strategies call for (maroon) against what employers advertise today (grey). The space between the two bars is the gap."
+      title="Skills most in demand by 2030"
+      sub="Maroon shows how strongly the plans call for a skill. Grey shows how often employers ask for it today. The difference is the gap."
       actions={
         <Segmented<Sort>
           small
-          label="Rank skills by"
+          label="Sort skills by"
           value={sort}
           onChange={setSort}
           options={[
@@ -48,7 +48,7 @@ export const DemandList = memo(function DemandList({ skills, onOpen, className }
         <>
           <div className="hidden grid-cols-[1.5rem_minmax(0,1fr)_4.25rem_6.75rem_1rem] gap-x-3 px-2 pb-1 text-[0.6875rem] text-fg-3 sm:grid">
             <span />
-            <span>Skill area · why the gap</span>
+            <span>Skill</span>
             <span className="text-right">Gap</span>
             <span>Response</span>
             <span />
@@ -67,10 +67,10 @@ export const DemandList = memo(function DemandList({ skills, onOpen, className }
                         ["2030 demand", `${fmtScore(s.peak.strategic)} · ${DEMAND[demandOf(s.peak.strategic)].label}`],
                         ["Share of job ads today", fmtPct(s.peak.market, 1)],
                         ["Gap", <Value key="v" v={s.value} />],
-                        ["Needed", HORIZON_LABELS[s.horizon]],
+                        ["When", HORIZON_LABELS[s.horizon]],
                         ["Response", RESPONSES[responseOf(s)].label],
                       ]}
-                      hint="Click for the evidence and sources"
+                      hint="Click to see the sources"
                     >
                       {gapReason(s)}
                     </TipBody>
@@ -98,7 +98,7 @@ export const DemandList = memo(function DemandList({ skills, onOpen, className }
             <DemandKey />
             <span className="text-[0.71875rem] text-fg-3">
               <Icon name="star" size={10} className="mr-1 inline text-gold" />
-              Priority for Qatari talent · {fmtInt(Math.max(0, list.length - N))} more in the table
+              Priority for Qataris · {fmtInt(Math.max(0, list.length - N))} more in the table
             </span>
           </div>
         </>

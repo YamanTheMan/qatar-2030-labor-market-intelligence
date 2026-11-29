@@ -21,12 +21,12 @@ import { SkillDrawer } from "./SkillDrawer";
 import { TipLayer } from "./ui";
 
 const TERMS: [string, string][] = [
-  ["2030 demand", "How strongly Qatar's strategy documents call for a skill area, on a scale up to 1. It combines how many sources mention it, how good those sources are, and how strongly they say demand will rise."],
-  ["Today's hiring", `The share of ${fmtInt(summary.counts.postingsClassified)} classified Qatar job ads that ask for the skill. The pipeline counts it twice when comparing it with demand.`],
-  ["Gap", "2030 demand minus twice the share of job ads. From 0.05 there is a gap, from 0.15 it is large. Below 0.05 today's hiring already reflects the demand."],
-  ["Suggested response", "A rule on the gap, its timing and Qatari-talent priority: recruit internationally, reskill current workers, build Qatari talent, or keep the current pipeline. It is not a forecast."],
-  ["Futures", "Five scenarios for Qatar in 2030. “All futures” shows each skill in the future where its gap is largest."],
-  ["Hubs on the map", "The data is by sector, not by place. Each hub is linked to the skills of the sectors it hosts. The organisations listed are for orientation, not measured employers."],
+  ["2030 demand", "How strongly the national plans point to a skill, on a scale from 0 to 1. More sources, more reliable sources and stronger wording give a higher score."],
+  ["Job ads today", `The share of ${fmtInt(summary.counts.postingsClassified)} Qatar job ads that ask for the skill. As in the original model, this share is doubled before it is compared with demand.`],
+  ["Gap", "2030 demand minus the (doubled) share of job ads. Above 0.05 we call it a gap, and above 0.15 a large gap. Below 0.05, employers are already hiring for it."],
+  ["Suggested response", "Our suggestion for each gap: hire from abroad, retrain current workers or develop Qatari talent. It follows a simple rule based on the size of the gap, how soon the skill is needed and whether it is a priority for Qataris. Treat it as a starting point for discussion, not a forecast."],
+  ["Futures", "Five possible pictures of Qatar in 2030. “All futures” shows each skill in the future where its gap is biggest."],
+  ["The map", "The data is organised by sector, not by location. Each hub shows the skills of the sectors based there. The organisations listed are examples."],
 ];
 
 function HowToRead() {
@@ -38,7 +38,7 @@ function HowToRead() {
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content align="end" sideOffset={8} collisionPadding={12} className="d-card z-[60] max-h-[80vh] w-[min(92vw,460px)] overflow-y-auto p-5 text-[0.8125rem] leading-relaxed text-fg-2 shadow-[var(--shadow-lg)] outline-none">
-          <h2 className="d-h">How to read this platform</h2>
+          <h2 className="d-h">How to read this dashboard</h2>
           <dl className="mt-3 space-y-2.5">
             {TERMS.map(([t, d]) => (
               <div key={t}>
@@ -47,7 +47,7 @@ function HowToRead() {
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-fg-3">Supply data (graduates, workers by skill) comes in the next phase. Until then the page measures future demand against today&apos;s job ads.</p>
+          <p className="mt-3 text-fg-3">We don&apos;t have supply data yet (graduates, or current workers by skill). Until we do, the dashboard compares future needs with today&apos;s job ads.</p>
           <Link href="/methodology/" className="d-link mt-2 inline-block">
             Full methodology and caveats
           </Link>
@@ -86,18 +86,18 @@ export default function Dashboard() {
     <>
       <div className="dash flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pb-4 pt-5 sm:pt-6">
         <div className="min-w-0">
-          <div className="d-eyebrow">Qatar National Vision 2030 · Workforce demand</div>
-          <h1 className="mt-1 text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-fg sm:text-[1.75rem]">What skills Qatar&apos;s economy will need by 2030</h1>
+          <div className="d-eyebrow">Qatar National Vision 2030</div>
+          <h1 className="mt-1 text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-fg sm:text-[1.75rem]">What skills will Qatar need by 2030?</h1>
           <p className="mt-1 max-w-[80ch] text-[0.875rem] leading-snug text-fg-2">
-            What the national strategies call for, where today&apos;s hiring falls short, and how to close the gap: by sector, by hub and by future.
+            This dashboard shows the priority areas of NDS3 and other national plans, and the gaps in today&apos;s labour market.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-fg-2">
           <span>
-            <b className="font-semibold text-fg">31</b> strategy publications
+            <b className="font-semibold text-fg">31</b> publications
           </span>
           <span>
-            <b className="font-semibold text-fg">{fmtInt(summary.counts.signals)}</b> evidence signals
+            <b className="font-semibold text-fg">{fmtInt(summary.counts.signals)}</b> skill mentions
           </span>
           <span>
             <b className="font-semibold text-fg">{fmtInt(summary.counts.postingsClassified)}</b> job ads

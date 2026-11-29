@@ -276,7 +276,7 @@ export function QatarMap({
       <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pb-3 pt-4 sm:px-5">
         <div className="min-w-0 max-w-[60ch]">
           <h2 className="d-h">Skills gaps across Qatar&apos;s economic hubs</h2>
-          <p className="d-sub mt-0.5">Colour shows the average gap of the skills linked to each hub. Size shows how many of them have a gap.</p>
+          <p className="d-sub mt-0.5">Colour shows the average gap at each hub. Bigger circles mean more gaps.</p>
         </div>
         {status !== "failed" && (
           <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
@@ -339,7 +339,7 @@ export function QatarMap({
       </div>
 
       <footer className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-2.5 text-[0.71875rem] leading-snug text-fg-3 sm:px-5">
-        <p className="max-w-[92ch]">Hubs are a reference layer. The data is by sector, so each hub carries the skills of the sectors it hosts, and the organisations named are there for orientation.</p>
+        <p className="max-w-[92ch]">The data is by sector, not location. Each hub shows the skills of the sectors based there, and the organisations named are examples.</p>
         <p className="whitespace-nowrap">
           {tiles ? (
             <>

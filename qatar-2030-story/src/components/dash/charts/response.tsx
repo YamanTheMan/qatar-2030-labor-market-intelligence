@@ -44,7 +44,7 @@ export function ResponseBar({
           borderRadius: radius,
           opacity: active && active !== id ? 0.35 : 1,
         };
-        const body = () => <TipBody title={r.label} rows={[["Skill areas", fmtInt(counts[id])], ["Share", fmtPct(counts[id] / total)]]} hint={onPick ? "Click to list only these" : undefined} />;
+        const body = () => <TipBody title={r.label} rows={[["Skills", fmtInt(counts[id])], ["Share", fmtPct(counts[id] / total)]]} hint={onPick ? "Click to show only these" : undefined} />;
         return onPick ? (
           <button key={id} type="button" aria-label={`${r.label}: ${counts[id]}`} aria-pressed={active === id} style={style} onClick={() => onPick(id)} {...tip(body)} />
         ) : (
@@ -71,11 +71,11 @@ export function DemandKey({ className }: { className?: string }) {
     <span className={cx("flex flex-wrap gap-x-4 gap-y-1 text-[0.71875rem] text-fg-3", className)}>
       <span className="flex items-center gap-1.5">
         <span className="h-2 w-4 rounded-[2px]" style={{ background: "var(--accent)" }} />
-        2030 demand (strategies)
+        Needed by 2030
       </span>
       <span className="flex items-center gap-1.5">
         <span className="h-2 w-4 rounded-[2px]" style={{ background: "var(--text-3)" }} />
-        Today&apos;s hiring (job ads, ×2)
+        Job ads today
       </span>
     </span>
   );

@@ -38,7 +38,7 @@ export function FilterBar({
       <div className="dash flex items-center gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] md:flex-wrap md:overflow-visible">
         <div role="group" aria-label="Future" className="seg shrink-0">
           {futures.map((id) => (
-            <button key={id} type="button" aria-pressed={state.future === id} title={id === "all" ? "Each skill in the future where its gap is largest, of of the five futures" : SCENARIOS[id].subtitle} onClick={() => set({ future: id })}>
+            <button key={id} type="button" aria-pressed={state.future === id} title={id === "all" ? "Shows each skill in the future where its gap is biggest" : SCENARIOS[id].subtitle} onClick={() => set({ future: id })}>
               {id === "all" ? (
                 "All futures"
               ) : (
@@ -54,9 +54,9 @@ export function FilterBar({
         <SelectField label="Sector" value={state.sector} options={SECTOR_OPTIONS} onChange={(sector) => set({ sector })} className="w-[156px] shrink-0" />
         <SelectField label="Timing" value={state.horizon} options={HORIZON_OPTIONS} onChange={(horizon) => set({ horizon })} className="w-[156px] shrink-0" />
 
-        <button type="button" className="d-btn shrink-0" aria-pressed={state.priority} onClick={() => set({ priority: !state.priority })} title="Show only the skills flagged as a priority for Qatari nationals">
+        <button type="button" className="d-btn shrink-0" aria-pressed={state.priority} onClick={() => set({ priority: !state.priority })} title="Show only skills marked as a priority for Qatari nationals">
           <Icon name="star" size={15} className="text-gold" />
-          Qatari-talent priority
+          Qatari priority
         </button>
 
         {hub && (

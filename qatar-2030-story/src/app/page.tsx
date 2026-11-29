@@ -3,7 +3,7 @@ import Dashboard from "@/components/dash/Dashboard";
 
 export const metadata: Metadata = {
   title: { absolute: "Qatar 2030 Skills Intelligence" },
-  description: "An interactive map and dashboard of the skills Qatar's 2030 strategies call for, compared with what employers advertise today, by hub, sector and future.",
+  description: "The priority skill areas of NDS3 and other national plans, and the gaps in Qatar's labour market today.",
 };
 
 export default function DashboardPage() {

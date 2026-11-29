@@ -64,7 +64,7 @@ function Overview({ rows, set }: { rows: SectorRow[]; set: Set }) {
       <table className="w-full min-w-[640px] border-separate border-spacing-0 text-left text-[0.8125rem]">
         <thead>
           <tr className="text-[0.71875rem] text-fg-3">
-            {["Sector", "Skill areas", "Strong demand", "Not yet in hiring", "Job ads today", "How to meet the demand"].map((h, i) => (
+            {["Sector", "Skills", "Strong demand", "Gaps", "Job ads today", "How to fill the gaps"].map((h, i) => (
               <th key={h} className={cx("border-b border-line px-3 py-2 font-medium", i === 0 && "pl-0", i > 0 && i < 5 && "text-right")}>
                 {h}
               </th>
@@ -119,19 +119,19 @@ function BriefBody({ b, set, onOpen }: { b: Brief; set: Set; onOpen: (key: strin
   const max = Math.max(0.3, ...b.skills.map((s) => Math.max(s.peak.strategic, hiringSignal(s))));
   const maxDriver = Math.max(1, ...b.drivers.map((d) => d.n));
 
-  if (!b.total) return <EmptyState>No skill areas in this sector match the filters. Clear a filter to see more.</EmptyState>;
+  if (!b.total) return <EmptyState>No skills in this sector match the filters. Try clearing one.</EmptyState>;
 
   return (
     <div className="grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-12">
       <div className="lg:col-span-5">
         <div className="grid grid-cols-2 gap-2">
-          <Stat label="Skill areas the strategies call for" value={fmtInt(b.total)} />
-          <Stat label="With strong demand" value={fmtInt(b.strongDemand)} note="Demand of 0.20 or more" />
-          <Stat label="Not yet in today's hiring" value={fmtInt(b.gap)} note={`${fmtPct(b.gap / b.total)} of the skill areas`} />
-          <Stat label="Job ads in the sector today" value={a ? fmtInt(a.count) : "n/a"} note={a ? `${fmtPct(a.share, 1)} of all classified ads` : undefined} />
+          <Stat label="Skills needed" value={fmtInt(b.total)} />
+          <Stat label="In strong demand" value={fmtInt(b.strongDemand)} note="Score of 0.20 or more" />
+          <Stat label="With a gap" value={fmtInt(b.gap)} note={`${fmtPct(b.gap / b.total)} of the total`} />
+          <Stat label="Job ads in this sector" value={a ? fmtInt(a.count) : "n/a"} note={a ? `${fmtPct(a.share, 1)} of all ads` : undefined} />
         </div>
 
-        <h3 className="d-eyebrow mt-6">How Qatar can meet the demand</h3>
+        <h3 className="d-eyebrow mt-6">How to fill the gaps</h3>
         <ResponseBar counts={b.responses} height={14} className="mt-2" active={pick} onPick={(id) => setPick(pick === id ? null : id)} />
         <ul className="mt-3 space-y-1">
           {RESPONSE_IDS.map((id) => {
@@ -160,7 +160,7 @@ function BriefBody({ b, set, onOpen }: { b: Brief; set: Set; onOpen: (key: strin
 
       <div className="min-w-0 lg:col-span-7">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h3 className="d-eyebrow">{pick ? `${RESPONSES[pick].label}: ${fmtInt(list.length)} skill areas` : "Skills to secure, by 2030 demand"}</h3>
+          <h3 className="d-eyebrow">{pick ? `${RESPONSES[pick].label}: ${fmtInt(list.length)} skills` : "Top skills by 2030 demand"}</h3>
           <DemandKey />
         </div>
         <ul className="mt-2">
@@ -179,7 +179,7 @@ function BriefBody({ b, set, onOpen }: { b: Brief; set: Set; onOpen: (key: strin
                       ["Gap", <Value key="v" v={s.value} />],
                       ["Response", RESPONSES[responseOf(s)].label],
                     ]}
-                    hint="Click for the evidence"
+                    hint="Click to see the sources"
                   />
                 ))}
               >
@@ -196,15 +196,15 @@ function BriefBody({ b, set, onOpen }: { b: Brief; set: Set; onOpen: (key: strin
             </li>
           ))}
         </ul>
-        {list.length > top.length && <p className="mt-1 px-2 text-[0.75rem] text-fg-3">{fmtInt(list.length - top.length)} more in the full table below.</p>}
+        {list.length > top.length && <p className="mt-1 px-2 text-[0.75rem] text-fg-3">{fmtInt(list.length - top.length)} more in the table below.</p>}
       </div>
 
       <div className="grid grid-cols-1 gap-6 border-t border-line pt-5 md:grid-cols-3 lg:col-span-12">
         <div>
-          <h3 className="d-eyebrow">Which futures drive the demand</h3>
+          <h3 className="d-eyebrow">Demand in each future</h3>
           <ul className="mt-2 space-y-2">
             {b.drivers.map((d) => (
-              <li key={d.id} className="text-[0.8125rem]" tabIndex={0} {...tip(() => <TipBody title={SCENARIOS[d.id].name} rows={[["Skill areas called for", fmtInt(d.n)], ["Evidence signals", fmtInt(d.signals)], ["Average demand", d.demand === null ? "n/a" : fmtScore(d.demand)]]}>{SCENARIOS[d.id].subtitle}</TipBody>)}>
+              <li key={d.id} className="text-[0.8125rem]" tabIndex={0} {...tip(() => <TipBody title={SCENARIOS[d.id].name} rows={[["Skills", fmtInt(d.n)], ["Skill mentions", fmtInt(d.signals)], ["Average demand", d.demand === null ? "n/a" : fmtScore(d.demand)]]}>{SCENARIOS[d.id].subtitle}</TipBody>)}>
                 <span className="flex justify-between gap-3">
                   <span className="truncate text-fg-2">{SCENARIOS[d.id].short}</span>
                   <span className="d-num text-fg">{fmtInt(d.n)}</span>
@@ -213,21 +213,21 @@ function BriefBody({ b, set, onOpen }: { b: Brief; set: Set; onOpen: (key: strin
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[0.71875rem] text-fg-3">Skill areas the strategies call for in each 2030 scenario.</p>
+          <p className="mt-2 text-[0.71875rem] text-fg-3">How many skills the plans point to in each future.</p>
         </div>
         <div>
-          <h3 className="d-eyebrow">Skills workers need to learn</h3>
+          <h3 className="d-eyebrow">Skills to train for</h3>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {b.learn.map((l) => (
-              <li key={l.name} className="rounded-md bg-surface-2 px-2 py-1 text-[0.75rem] text-fg-2" title={`Named in ${l.areas} skill area${l.areas === 1 ? "" : "s"}`}>
+              <li key={l.name} className="rounded-md bg-surface-2 px-2 py-1 text-[0.75rem] text-fg-2" title={`Mentioned for ${l.areas} skill${l.areas === 1 ? "" : "s"}`}>
                 {l.name}
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[0.71875rem] text-fg-3">The specific skills the sources name most often in this sector. These are the reskilling targets.</p>
+          <p className="mt-2 text-[0.71875rem] text-fg-3">The specific skills the sources mention most often for this sector.</p>
         </div>
         <div>
-          <h3 className="d-eyebrow">Where it lands on the map</h3>
+          <h3 className="d-eyebrow">Hubs for this sector</h3>
           {b.hubs.length ? (
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {b.hubs.map((h) => (
@@ -240,9 +240,9 @@ function BriefBody({ b, set, onOpen }: { b: Brief; set: Set; onOpen: (key: strin
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-[0.8125rem] text-fg-2">Applies nationwide, not to one hub.</p>
+            <p className="mt-2 text-[0.8125rem] text-fg-2">Applies across Qatar, not to one hub.</p>
           )}
-          <p className="mt-2 text-[0.71875rem] text-fg-3">Hubs that host this sector. A reference layer, not measured employers.</p>
+          <p className="mt-2 text-[0.71875rem] text-fg-3">Places where this sector is based. Shown for orientation only.</p>
         </div>
       </div>
     </div>
@@ -266,18 +266,18 @@ export const SectorBriefCard = memo(function SectorBriefCard({
   className?: string;
 }) {
   const b = brief;
-  const title = b ? `If Qatar invests in ${SECTORS[b.sector].label}` : "Where Qatar's 2030 demand is, sector by sector";
+  const title = b ? `If Qatar invests in ${SECTORS[b.sector].label}` : "Demand by sector";
   const sub = b
     ? b.total
-      ? `The strategies call for ${fmtInt(b.total)} skill areas. ${fmtInt(b.gap)} are not yet reflected in today's hiring, and ${fmtInt(b.responses.recruit)} are needed now with a gap too large to train for in time.`
+      ? `The national plans point to ${fmtInt(b.total)} skills in this sector. ${fmtInt(b.gap)} have a gap in today's job market, and ${fmtInt(b.responses.recruit)} are needed soon with a gap too big to train for in time.`
       : undefined
-    : "Select a sector for its investment briefing: the skills it needs, the gap, and how to fill it.";
+    : "Pick a sector to see the skills it needs, where the gaps are and how to fill them.";
   return (
-    <Card id="briefing" className={className} title={<span><span className="d-eyebrow mb-1 block">Investment briefing</span>{title}</span>} sub={sub}>
+    <Card id="briefing" className={className} title={<span><span className="d-eyebrow mb-1 block">Sector briefing</span>{title}</span>} sub={sub}>
       <SectorChips state={state} set={set} />
       <div className="mt-4">{b ? <BriefBody b={b} set={set} onOpen={onOpen} /> : <Overview rows={overview} set={set} />}</div>
       <p className="mt-5 border-t border-line pt-3 text-[0.71875rem] leading-snug text-fg-3">
-        Headcounts and costs need supply data, which comes in the next phase. The response is a rule on the gap, its timing and Qatari-talent priority, not a forecast.
+        We can&apos;t estimate headcounts or costs until supply data is added. The suggested response follows a simple rule and is not a forecast.
       </p>
     </Card>
   );
