@@ -119,7 +119,7 @@ export function HubRail({
   const nwSevere = nationwide.filter((s) => s.value >= SEVERE).length;
 
   return (
-    <section className={cx("d-card flex min-h-0 min-w-0 flex-col overflow-hidden", className)} aria-label="Hubs">
+    <section data-tour="hubs" className={cx("d-card flex min-h-0 min-w-0 flex-col overflow-hidden", className)} aria-label="Hubs">
       {current ? (
         <HubDetail s={current} onBack={() => onSelect(null)} onOpenSkill={onOpenSkill} />
       ) : (

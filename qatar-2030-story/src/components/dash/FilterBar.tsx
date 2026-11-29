@@ -34,9 +34,9 @@ export function FilterBar({
   const futures: ("all" | ScenarioId)[] = ["all", ...SCENARIO_IDS];
 
   return (
-    <div className="no-print sticky top-14 z-30 border-y border-line bg-canvas/90 backdrop-blur supports-[backdrop-filter]:bg-canvas/80">
+    <div data-tour="filters" className="no-print sticky top-14 z-30 border-y border-line bg-canvas/90 backdrop-blur supports-[backdrop-filter]:bg-canvas/80">
       <div className="dash flex items-center gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] md:flex-wrap md:overflow-visible">
-        <div role="group" aria-label="Future" className="seg shrink-0">
+        <div role="group" aria-label="Future" data-tour="futures" className="seg shrink-0">
           {futures.map((id) => (
             <button key={id} type="button" aria-pressed={state.future === id} title={id === "all" ? "Shows each skill in the future where its gap is biggest" : SCENARIOS[id].subtitle} onClick={() => set({ future: id })}>
               {id === "all" ? (

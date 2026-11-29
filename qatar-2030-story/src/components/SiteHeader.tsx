@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLang } from "@/lib/i18n";
 import { setTheme, useTheme } from "@/lib/dash/theme";
+import { startTour } from "@/lib/dash/tour";
 
 const NAV = [
   { href: "/", label: "Dashboard" },
@@ -17,8 +18,8 @@ export function SiteHeader() {
   const onStory = path.startsWith("/story");
   return (
     <header className="no-print sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
-      <div className={`${onDashboard ? "dash" : "wrap"} flex h-14 items-center justify-between gap-3`}>
-        <div className="flex min-w-0 items-center gap-5">
+      <div className={`${onDashboard ? "dash" : "wrap"} flex h-14 items-center justify-between gap-2 sm:gap-3`}>
+        <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5" aria-label="Qatar 2030 Skills Intelligence, dashboard">
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
               <rect width="24" height="24" rx="6" fill="#8A1538" />
@@ -29,7 +30,7 @@ export function SiteHeader() {
             </span>
           </Link>
           <nav aria-label="Main">
-            <ul className="flex items-center gap-0.5 text-[0.8125rem]">
+            <ul className="flex items-center gap-0.5 text-[0.75rem] sm:text-[0.8125rem]">
               {NAV.map((n) => {
                 const active = n.href === "/" ? onDashboard : path.startsWith(n.href.replace(/\/$/, ""));
                 return (
@@ -37,7 +38,7 @@ export function SiteHeader() {
                     <Link
                       href={n.href}
                       aria-current={active ? "page" : undefined}
-                      className={`rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface-3 hover:text-fg ${active ? "bg-surface-3 font-semibold text-fg" : "font-medium text-fg-2"}`}
+                      className={`rounded-lg px-1.5 py-1.5 transition-colors sm:px-2.5 hover:bg-surface-3 hover:text-fg ${active ? "bg-surface-3 font-semibold text-fg" : "font-medium text-fg-2"}`}
                     >
                       {n.label}
                     </Link>
@@ -47,12 +48,39 @@ export function SiteHeader() {
             </ul>
           </nav>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {onStory && <LangToggle />}
+          <TourButton onDashboard={onDashboard} />
           {onDashboard && <ThemeToggle />}
         </div>
       </div>
     </header>
+  );
+}
+
+/** Starts the guided tour; from another page it opens the dashboard first. */
+function TourButton({ onDashboard }: { onDashboard: boolean }) {
+  const router = useRouter();
+  return (
+    <button
+      type="button"
+      data-tour="tour-button"
+      className="d-btn d-btn-sm max-sm:px-2"
+      title="A step-by-step guide to the dashboard"
+      onClick={() => {
+        startTour();
+        if (!onDashboard) router.push("/");
+      }}
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" />
+        <path d="M12 17v.1" />
+      </svg>
+      <span className="hidden sm:inline">Tour</span>
+      <span className="sr-only sm:hidden">Tour</span>
+      <span className="sr-only"> of the dashboard</span>
+    </button>
   );
 }
 

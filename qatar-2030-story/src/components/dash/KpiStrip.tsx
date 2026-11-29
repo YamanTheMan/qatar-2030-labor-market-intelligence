@@ -36,7 +36,7 @@ export function KpiStrip({ kpis, skills }: { kpis: Kpis; skills: SkillAgg[] }) {
   const share = (x: number) => (n ? x / n : 0);
 
   return (
-    <div className="grid grid-cols-1 gap-3 xs:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+    <div data-tour="kpis" className="grid grid-cols-1 gap-3 xs:grid-cols-2 sm:gap-4 xl:grid-cols-4">
       <Tile label="Skills the plans prioritise" figure={fmtInt(n)} unit="skills" visual={<Meter share={share(strong)} color="var(--accent)" />}>
         {n ? `${fmtInt(strong)} of them are in strong demand.` : "No skills match these filters."}
       </Tile>

@@ -13,7 +13,7 @@ export const ResponseBoard = memo(function ResponseBoard({ skills, onOpen, class
   const counts = useMemo(() => responseCounts(skills), [skills]);
   const total = skills.length;
   return (
-    <Card className={className} title="How to fill the gaps" sub="We suggest one response for each skill, based on the size of the gap, how soon it is needed and whether it is a priority for Qataris.">
+    <Card tour="responses" className={className} title="How to fill the gaps" sub="We suggest one response for each skill, based on the size of the gap, how soon it is needed and whether it is a priority for Qataris.">
       {total === 0 ? (
         <EmptyState>No skills match the filters.</EmptyState>
       ) : (
@@ -67,7 +67,7 @@ export const LearnCard = memo(function LearnCard({ skills, className }: { skills
   const list = useMemo(() => skillsToLearn(skills, 14), [skills]);
   const max = Math.max(1, ...list.map((l) => l.areas));
   return (
-    <Card className={className} title="Skills to train for" sub="The specific skills the sources mention most often. These are good targets for training programmes.">
+    <Card tour="learn" className={className} title="Skills to train for" sub="The specific skills the sources mention most often. These are good targets for training programmes.">
       {list.length === 0 ? (
         <EmptyState>No specific skills are mentioned with these filters.</EmptyState>
       ) : (
@@ -120,6 +120,7 @@ export function Benchmarks({ className }: { className?: string }) {
   return (
     <Card
       className={className}
+      tour="benchmarks"
       title="The global picture"
       sub="From the World Economic Forum's Future of Jobs Report 2025. The report doesn't cover Qatar on its own, so these are regional and global figures."
       actions={

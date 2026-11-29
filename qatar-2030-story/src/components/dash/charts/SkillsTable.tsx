@@ -63,10 +63,11 @@ export const SkillsTable = memo(function SkillsTable({ skills, onOpen, className
   return (
     <Card
       className={className}
+      tour="table"
       title="All skills"
       sub={`${fmtInt(skills.length)} skills match your filters. Click a row to see the sources.`}
       actions={
-        <button type="button" className="d-btn d-btn-sm" onClick={() => download(sorted)} disabled={!skills.length}>
+        <button type="button" data-tour="export" className="d-btn d-btn-sm" onClick={() => download(sorted)} disabled={!skills.length}>
           <Icon name="download" size={14} />
           Export CSV
         </button>

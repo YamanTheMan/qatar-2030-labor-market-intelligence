@@ -24,6 +24,7 @@ export const DemandList = memo(function DemandList({ skills, onOpen, className }
   return (
     <Card
       className={className}
+      tour="demand-list"
       title="Skills most in demand by 2030"
       sub="Maroon shows how strongly the plans call for a skill. Grey shows how often employers ask for it today. The difference is the gap."
       actions={

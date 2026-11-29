@@ -18,6 +18,7 @@ import { Icon } from "./icons";
 import { KpiStrip } from "./KpiStrip";
 import { QatarMap } from "./map/QatarMap";
 import { SkillDrawer } from "./SkillDrawer";
+import { Tour } from "./Tour";
 import { TipLayer } from "./ui";
 
 const TERMS: [string, string][] = [
@@ -32,7 +33,7 @@ const TERMS: [string, string][] = [
 function HowToRead() {
   return (
     <Popover.Root>
-      <Popover.Trigger className="d-btn d-btn-sm">
+      <Popover.Trigger data-tour="howto" className="d-btn d-btn-sm">
         <Icon name="info" size={14} />
         How to read this
       </Popover.Trigger>
@@ -85,7 +86,7 @@ export default function Dashboard() {
   return (
     <>
       <div className="dash flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pb-4 pt-5 sm:pt-6">
-        <div className="min-w-0">
+        <div className="min-w-0" data-tour="intro">
           <div className="d-eyebrow">Qatar National Vision 2030</div>
           <h1 className="mt-1 text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-fg sm:text-[1.75rem]">What skills will Qatar need by 2030?</h1>
           <p className="mt-1 max-w-[80ch] text-[0.875rem] leading-snug text-fg-2">
@@ -125,6 +126,7 @@ export default function Dashboard() {
       </div>
       <SkillDrawer skillKey={state.skill} state={state} set={set} />
       <TipLayer />
+      <Tour />
     </>
   );
 }

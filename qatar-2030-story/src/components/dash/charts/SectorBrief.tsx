@@ -273,7 +273,7 @@ export const SectorBriefCard = memo(function SectorBriefCard({
       : undefined
     : "Pick a sector to see the skills it needs, where the gaps are and how to fill them.";
   return (
-    <Card id="briefing" className={className} title={<span><span className="d-eyebrow mb-1 block">Sector briefing</span>{title}</span>} sub={sub}>
+    <Card id="briefing" tour="briefing" className={className} title={<span><span className="d-eyebrow mb-1 block">Sector briefing</span>{title}</span>} sub={sub}>
       <SectorChips state={state} set={set} />
       <div className="mt-4">{b ? <BriefBody b={b} set={set} onOpen={onOpen} /> : <Overview rows={overview} set={set} />}</div>
       <p className="mt-5 border-t border-line pt-3 text-[0.71875rem] leading-snug text-fg-3">

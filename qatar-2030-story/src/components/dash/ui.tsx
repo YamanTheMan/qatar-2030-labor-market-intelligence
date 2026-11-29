@@ -17,6 +17,7 @@ export function Card({
   className,
   bodyClass = "px-4 pb-4 sm:px-5 sm:pb-5",
   id,
+  tour,
 }: {
   title: ReactNode;
   sub?: ReactNode;
@@ -25,9 +26,11 @@ export function Card({
   className?: string;
   bodyClass?: string;
   id?: string;
+  /** anchor for the guided tour */
+  tour?: string;
 }) {
   return (
-    <section id={id} className={cx("d-card flex min-w-0 flex-col", className)}>
+    <section id={id} data-tour={tour} className={cx("d-card flex min-w-0 flex-col", className)}>
       <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pb-3 pt-4 sm:px-5">
         <div className="min-w-0 max-w-[62ch]">
           <h2 className="d-h">{title}</h2>

@@ -272,7 +272,7 @@ export function QatarMap({
   const focus = selected ? hubById.get(selected) : undefined;
 
   return (
-    <section className={cx("d-card flex min-w-0 flex-col overflow-hidden", className)} aria-label="Map of Qatar's economic hubs">
+    <section data-tour="map" className={cx("d-card flex min-w-0 flex-col overflow-hidden", className)} aria-label="Map of Qatar's economic hubs">
       <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pb-3 pt-4 sm:px-5">
         <div className="min-w-0 max-w-[60ch]">
           <h2 className="d-h">Skills gaps across Qatar&apos;s economic hubs</h2>
