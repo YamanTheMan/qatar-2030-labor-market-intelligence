@@ -131,7 +131,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     target: "tour-button",
     title: "That’s the tour",
-    body: "For how the numbers are calculated, open Methodology at the top of the page. Sources lists every publication used.",
-    doThis: "Click Tour here whenever you want to see this again.",
+    body: "The More menu, next to this button, has the methodology, every source, the data download, the long-form story and a printable executive brief.",
+    doThis: "Click Tour whenever you want to see this again.",
   },
 ];

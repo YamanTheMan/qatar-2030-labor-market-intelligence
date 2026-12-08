@@ -1,9 +1,7 @@
-import Link from "next/link";
-
 export function SiteFooter() {
   return (
     <footer className="no-print mt-16 border-t border-line bg-surface">
-      <div className="dash grid gap-10 py-10 text-sm text-fg-2 md:grid-cols-[2fr_1fr_1fr]">
+      <div className="dash py-10 text-sm text-fg-2">
         <div className="max-w-lg space-y-3">
           <p className="text-base font-semibold text-fg">Qatar 2030 Skills Intelligence</p>
           <p>
@@ -15,22 +13,6 @@ export function SiteFooter() {
             Aiko Kikuchi · Akhmed Sungurov · Arshia Sabdar · Dima Polukhin · Malak Alseaf. Advised by Professor Ganesh
             Mani.
           </p>
-        </div>
-        <div>
-          <p className="d-eyebrow mb-3">Understand</p>
-          <ul className="space-y-2">
-            <li><Link className="hover:text-accent-fg" href="/methodology/">Methodology &amp; caveats</Link></li>
-            <li><Link className="hover:text-accent-fg" href="/sources/">All 33 source records</Link></li>
-            <li><Link className="hover:text-accent-fg" href="/explore/?view=tables">Download the data</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="d-eyebrow mb-3">Read</p>
-          <ul className="space-y-2">
-            <li><Link className="hover:text-accent-fg" href="/story/">The long-form story</Link></li>
-            <li><Link className="hover:text-accent-fg" href="/brief/">Executive brief (print / PDF)</Link></li>
-            <li><Link className="hover:text-accent-fg" href="/explore/">Evidence explorer</Link></li>
-          </ul>
         </div>
       </div>
       <div className="dash border-t border-line py-5 text-xs leading-relaxed text-fg-3">

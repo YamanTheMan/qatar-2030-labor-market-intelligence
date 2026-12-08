@@ -1,6 +1,8 @@
 "use client";
 
+import * as Popover from "@radix-ui/react-popover";
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLang } from "@/lib/i18n";
 import { setTheme, useTheme } from "@/lib/dash/theme";
@@ -34,7 +36,7 @@ export function SiteHeader() {
               {NAV.map((n) => {
                 const active = n.href === "/" ? onDashboard : path.startsWith(n.href.replace(/\/$/, ""));
                 return (
-                  <li key={n.href}>
+                  <li key={n.href} className={n.href === "/" ? undefined : "hidden sm:block"}>
                     <Link
                       href={n.href}
                       aria-current={active ? "page" : undefined}
@@ -51,10 +53,72 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {onStory && <LangToggle />}
           <TourButton onDashboard={onDashboard} />
+          <MoreMenu />
           {onDashboard && <ThemeToggle />}
         </div>
       </div>
     </header>
+  );
+}
+
+const MENU: { title: string; links: { href: string; label: string; note: string }[] }[] = [
+  {
+    title: "Understand",
+    links: [
+      { href: "/methodology/", label: "Methodology & caveats", note: "How every number is calculated" },
+      { href: "/sources/", label: "All 33 source records", note: "Every publication behind the data" },
+      { href: "/explore/?view=tables", label: "Download the data", note: "The tables as CSV files" },
+    ],
+  },
+  {
+    title: "Read",
+    links: [
+      { href: "/story/", label: "The long-form story", note: "The findings, chapter by chapter" },
+      { href: "/brief/", label: "Executive brief", note: "A short summary to print or save as PDF" },
+      { href: "/explore/", label: "Evidence explorer", note: "Filter and compare the raw evidence" },
+    ],
+  },
+];
+
+/** The other pages of the site, in one menu at the top right. */
+function MoreMenu() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger className="d-btn d-btn-sm max-sm:px-2" title="Methodology, sources, data and reports">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span className="hidden sm:inline">More</span>
+        <span className="sr-only sm:hidden">More pages</span>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          align="end"
+          sideOffset={8}
+          collisionPadding={12}
+          className="d-card z-[60] w-[min(92vw,520px)] p-2 shadow-[var(--shadow-lg)] outline-none"
+        >
+          <nav aria-label="More pages" className="grid gap-1 sm:grid-cols-2">
+            {MENU.map((g) => (
+              <div key={g.title} className="p-1">
+                <p className="d-eyebrow px-2 pb-1 pt-1.5">{g.title}</p>
+                <ul>
+                  {g.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-2 py-2 hover:bg-surface-2">
+                        <span className="block text-[0.8125rem] font-medium text-fg">{l.label}</span>
+                        <span className="block text-[0.75rem] leading-snug text-fg-3">{l.note}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
 
