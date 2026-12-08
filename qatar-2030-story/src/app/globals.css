@@ -153,11 +153,6 @@
   --breakpoint-3xl: 1680px;
 }
 
-/* The scroll story keeps its serif headings. */
-.story-scope {
-  --f-display: var(--font-fraunces), "Noto Naskh Arabic", Georgia, serif;
-}
-
 @layer base {
   html {
     background: var(--bg);
@@ -210,7 +205,8 @@
   .display {
     font-family: var(--f-display);
     font-optical-sizing: auto;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
     line-height: 1.08;
   }
   .prose-story p {
